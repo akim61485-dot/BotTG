@@ -1,4 +1,10 @@
 __pycache__/
 *.log
+.cache/
+.config/
+.git-credentials
+.gitconfig
+.ssh/
 token.txt
 groq_key.txt
+PlotSmithAiBot/
