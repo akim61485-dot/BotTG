@@ -3,26 +3,22 @@ import sys
 import requests
 import telebot
 
-GROQ_FILE = "groq_key.txt"
-TOKEN_FILE = "token.txt"
+# Читаем из переменных окружения (для GitHub Actions), либо из локальных файлов/ввода
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
+if not GROQ_API_KEY:
+    if os.path.exists("groq_key.txt"):
+        with open("groq_key.txt", "r") as f:
+            GROQ_API_KEY = f.read().strip()
+    else:
+        GROQ_API_KEY = input("Вставьте ваш API-ключ Groq: ").strip()
 
-# Загрузка или запрос ключа Groq
-if os.path.exists(GROQ_FILE):
-    with open(GROQ_FILE, "r") as f:
-        GROQ_API_KEY = f.read().strip()
-else:
-    GROQ_API_KEY = input("Вставьте ваш НОВЫЙ API-ключ Groq (gsk_...): ").strip()
-    with open(GROQ_FILE, "w") as f:
-        f.write(GROQ_API_KEY)
-
-# Загрузка или запрос токена Telegram
-if os.path.exists(TOKEN_FILE):
-    with open(TOKEN_FILE, "r") as f:
-        TELEGRAM_TOKEN = f.read().strip()
-else:
-    TELEGRAM_TOKEN = input("Вставьте токен Telegram-бота от @BotFather: ").strip()
-    with open(TOKEN_FILE, "w") as f:
-        f.write(TELEGRAM_TOKEN)
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
+if not TELEGRAM_TOKEN:
+    if os.path.exists("token.txt"):
+        with open("token.txt", "r") as f:
+            TELEGRAM_TOKEN = f.read().strip()
+    else:
+        TELEGRAM_TOKEN = input("Вставьте токен Telegram-бота: ").strip()
 
 MODEL_NAME = "llama-3.3-70b-versatile"
 bot = telebot.TeleBot(TELEGRAM_TOKEN)
@@ -63,5 +59,5 @@ def handle_message(message):
     except Exception as e:
         bot.send_message(chat_id, f"Ошибка: {e}")
 
-print("\n[+] Бот успешно запущен! Напиши ему в Telegram.\n")
+print("\n[+] Бот успешно запущен!\n")
 bot.polling(non_stop=True)
