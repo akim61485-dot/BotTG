@@ -1,2 +1,4 @@
 __pycache__/
 *.log
+token.txt
+groq_key.txt
